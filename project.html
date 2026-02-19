@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head lang="en">
+        <title>Project - Han Zhang</title>
+        <meta charset="utf-8">
+        <script src="project.js"></script>
+    </head>
+    <body onload="setup()" onkeydown="mikeyMovementKeys(event)">
+        <h1>Eat Cheese, avoid Kitty.</h1>
+        <p>Eaten Cheese, score + 100. Kitty get trapped, score + 250. Kitty catched the Cheese, score - 50.</p>
+        <h2 id="keyPressed"></h2>
+        <button onclick="moveMikeyInterval()">Move Mikey</button>
+        <br><br>
+        <canvas id="drawSurface" width="600px" height="600px" style="border: 0px dashed;"></canvas>
+        <h2 id="eatenCalculator"></h2>
+        <button onclick="resetButton()">Reset</button>
+        <h3 id="wallState"></h3>
+        <button onclick="wallSwitch()">Wall On/Off</button>
+        <h3 id="godModeState"></h3>
+        <button onclick="godModeSwitch()">God Mode!</button>
+    </body>
+</html>
