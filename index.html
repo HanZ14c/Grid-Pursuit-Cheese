@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Grid Pursuit: Cheese</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="styles.css">
+        <script src="game.js"></script>
+        <script src="draw.js"></script>
+    </head>
+    <body onload="setup()" onkeydown="mikeyMovementKeys(event)">
+        <main class="app-shell">
+            <header class="game-header">
+                <div>
+                    <p class="eyebrow">HTML5 Canvas Game</p>
+                    <h1>Grid Pursuit: Cheese</h1>
+                    <p class="tagline">Eat cheese, avoid kitties, and place traps when the chase gets tight.</p>
+                </div>
+            </header>
+
+            <div class="game-layout">
+                <div class="play-column">
+                    <section class="board-panel" aria-label="Game board">
+                        <canvas id="drawSurface" width="600" height="600"></canvas>
+                    </section>
+
+                    <div class="below-game-grid" aria-label="Game guide">
+                        <section>
+                            <div class="section-heading">
+                                <span>Scoring</span>
+                                <span>Points</span>
+                            </div>
+                            <div class="score-strip" aria-label="Scoring">
+                                <div class="score-pill">
+                                    <strong>+100</strong>
+                                    <span>Cheese</span>
+                                </div>
+                                <div class="score-pill trap">
+                                    <strong>+250</strong>
+                                    <span>Trap</span>
+                                </div>
+                                <div class="score-pill loss">
+                                    <strong>-50</strong>
+                                    <span>Kitty cheese</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section>
+                            <div class="section-heading">
+                                <span>How to Play</span>
+                                <span>Quick guide</span>
+                            </div>
+                            <ol class="how-to-list">
+                                <li>Use the <strong>arrow keys</strong> to queue movement.</li>
+                                <li>Press <strong>M</strong> to queue a trap placement.</li>
+                                <li>Queue exactly <strong>5 commands</strong>, then click <strong>Move Mikey</strong>.</li>
+                                <li>Collect cheese, avoid kitties, and trap kitties for bonus points.</li>
+                            </ol>
+                        </section>
+                    </div>
+                </div>
+
+                <aside class="side-panel" aria-label="Game controls and status">
+                    <section>
+                        <div class="section-heading">
+                            <span>Move Queue</span>
+                            <span>5 commands</span>
+                        </div>
+                        <div class="status-box">
+                            <span class="status-label">Pressed keys</span>
+                            <p id="keyPressed"></p>
+                        </div>
+                    </section>
+
+                    <section>
+                        <div class="section-heading">
+                            <span>Controls</span>
+                            <span>Keyboard + buttons</span>
+                        </div>
+                        <div class="button-grid">
+                            <button class="primary-action" type="button" onclick="moveMikeyInterval()">Move Mikey</button>
+                            <button type="button" onclick="resetButton()">Reset</button>
+                            <button type="button" onclick="wallSwitch()">Walls</button>
+                            <button class="secondary-action" type="button" onclick="godModeSwitch()">God Mode</button>
+                        </div>
+                    </section>
+
+                    <section>
+                        <div class="section-heading">
+                            <span>Status</span>
+                            <span>Live</span>
+                        </div>
+                        <div class="status-grid">
+                            <div class="status-box">
+                                <span class="status-label">Score</span>
+                                <p id="eatenCalculator"></p>
+                            </div>
+                            <div class="status-box">
+                                <span class="status-label">Walls</span>
+                                <p id="wallState"></p>
+                            </div>
+                            <div class="status-box">
+                                <span class="status-label">Mode</span>
+                                <p id="godModeState"></p>
+                            </div>
+                        </div>
+                    </section>
+                </aside>
+            </div>
+        </main>
+    </body>
+</html>
